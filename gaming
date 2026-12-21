@@ -1,0 +1,680 @@
+<h1></h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gaming Zone — Explore 50 top Windows PC games across High, Low, and Short categories." />
+  <title>Gaming Zone — Pro Windows PC Games Portal</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #ec4899;
+      --success: #22c55e;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent);
+      padding: 12px 20px;
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .circle-dp {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-2);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+      background: #020617;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn, .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #020617;
+      border-color: transparent;
+    }
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box, .sort-select {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      font-size: 0.88rem;
+    }
+    .search-box { min-width: 190px; }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1240px;
+      margin: 26px auto;
+      padding: 32px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1e1b4b, #0f172a 55%, #3b0764);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 26px;
+      color: #f8fafc;
+    }
+    .hero-dp {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+      background: #020617;
+    }
+    .hero-text { flex: 1; min-width: 260px; }
+    .hero-text h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      background: linear-gradient(90deg, #facc15, #f97316, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-text p { margin: 0 0 16px; color: #e2e8f0; font-size: 1rem; line-height: 1.7; }
+    .c-cyan { color: #38bdf8; font-weight: 700; }
+    .c-pink { color: #f472b6; font-weight: 700; }
+    .c-yellow { color: #facc15; font-weight: 700; }
+    .c-green { color: #4ade80; font-weight: 700; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Main Content & Games Grid */
+    main { max-width: 1240px; margin: 0 auto 50px; padding: 0 18px; }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s, border-color 0.22s;
+      cursor: pointer;
+    }
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+    .game-pic {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+      background: #020617;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge-High { background: #450a0a; color: #fca5a5; border: 1px solid #ef4444; }
+    .badge-Low { background: #052e16; color: #86efac; border: 1px solid #22c55e; }
+    .badge-Short { background: #422006; color: #fde047; border: 1px solid #eab308; }
+    .game-num { color: var(--accent); font-weight: 800; font-size: 0.9rem; }
+    .game-name { margin: 0; font-size: 1.2rem; color: var(--text); }
+    .game-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    .download-btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #22c55e, #06b6d4);
+      color: #020617;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .details-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      max-width: 1240px;
+      margin: 0 auto 50px;
+      padding: 28px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .contact-section h2 {
+      margin-top: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .contact-form textarea { grid-column: 1 / -1; min-height: 100px; resize: vertical; }
+    .submit-btn {
+      grid-column: 1 / -1;
+      max-width: 220px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #020617;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .modal img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .modal-body { padding: 20px; }
+    .modal-close {
+      float: right;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    /* Toast & Back to Top */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #020617;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      display: none;
+      z-index: 3000;
+    }
+    .top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #020617;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: none;
+      z-index: 1500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <img id="headerDp" class="circle-dp" alt="Gaming Zone DP" />
+        <h1 class="brand-title">Gaming Zone</h1>
+      </a>
+
+      <nav aria-label="Main Menu">
+        <button class="nav-btn active" type="button" data-filter="All">Home</button>
+        <button class="nav-btn" type="button" data-filter="High">High Games</button>
+        <button class="nav-btn" type="button" data-filter="Low">Low Games</button>
+        <button class="nav-btn" type="button" data-filter="Short">Short Games</button>
+      </nav>
+
+      <div class="controls-right">
+        <input id="searchInput" class="search-box" type="search" placeholder="Search 50 games..." />
+        <select id="sortSelect" class="sort-select" aria-label="Sort games">
+          <option value="default">Sort: Default</option>
+          <option value="az">Name: A to Z</option>
+          <option value="za">Name: Z to A</option>
+        </select>
+        <button id="themeToggle" class="theme-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <img id="heroDp" class="hero-dp" alt="Gaming Zone Main Logo" />
+    <div class="hero-text">
+      <h2>Welcome to the Ultimate Gaming Zone</h2>
+      <p>
+        <span class="c-cyan">Gaming is not just a pastime</span> — it is a fast-paced world where
+        <span class="c-pink">sharp reflexes, smart strategy, and teamwork</span> come together on every screen.
+        From <span class="c-yellow">intense battle royales and open-world adventures</span> to quick arcade
+        matches, explore <span class="c-green">50 top Windows PC games</span> with one click.
+      </p>
+      <div class="hero-stats">
+        <span class="stat-pill">🎮 50 Games</span>
+        <span class="stat-pill">⚡ Fast Search & Filters</span>
+        <span class="stat-pill">💻 Windows PC Ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games Catalog -->
+  <main>
+    <div class="status-bar">
+      <span id="sectionHeading">All Games</span>
+      <span>Showing <strong id="gameCount" style="color:var(--accent);">50</strong> games</span>
+    </div>
+    <section id="gamesContainer" class="games-grid"></section>
+  </main>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <h2>Request a Game or Contact Us</h2>
+    <form id="contactForm" class="contact-form">
+      <input type="text" id="userName" placeholder="Your Name" required />
+      <input type="email" id="userEmail" placeholder="Your Email" required />
+      <textarea id="userMessage" placeholder="Tell us which game or feature you want added..." required></textarea>
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p style="margin:0;">&copy; 2026 <strong>Gaming Zone</strong> — Built with HTML5, CSS3 & JavaScript.</p>
+  </footer>
+
+  <!-- Game Details Modal -->
+  <div id="gameModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <img id="modalImg" alt="Selected game cover" />
+      <div class="modal-body">
+        <button id="modalClose" class="modal-close" type="button">✕</button>
+        <span id="modalBadge" class="badge"></span>
+        <h3 id="modalTitle" style="margin:10px 0 8px;"></h3>
+        <p id="modalDesc" style="color:var(--muted);margin:0 0 18px;"></p>
+        <a id="modalDownload" class="download-btn" style="display:block;" target="_blank" rel="noopener">Download Windows PC</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Back to Top -->
+  <div id="toast" class="toast">Message sent successfully!</div>
+  <button id="topBtn" class="top-btn" type="button" title="Back to top">↑</button>
+
+  <script>
+    // 1. WEBSITE DP LINK (Apni image ka link yahan lagayein)
+    const siteDpUrl = "images/logo.jpg";
+    const fallbackDp = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+        <rect width="100%" height="100%" fill="#020617"/>
+        <circle cx="110" cy="110" r="95" fill="none" stroke="url(#g)" stroke-width="10"/>
+        <text x="50%" y="56%" fill="url(#g)" font-family="sans-serif" font-size="68" font-weight="900" text-anchor="middle">GZ</text>
+      </svg>
+    `);
+
+    ["headerDp", "heroDp"].forEach(id => {
+      const el = document.getElementById(id);
+      el.src = siteDpUrl;
+      el.onerror = () => { el.src = fallbackDp; };
+    });
+
+    // 2. 50 GAMES LIST: [Name, Tier, DownloadURL, Description, CustomImageURL]
+    const games = [
+      ["Valorant", "Low", "https://playvalorant.com/", "A sharp tactical shooter where crisp gunplay meets unique agent abilities on Windows PC.", ""],
+      ["Counter-Strike 2", "High", "https://www.counter-strike.net/", "The classic competitive bomb-defusal shooter reborn with modern lighting and crisp physics.", ""],
+      ["Fortnite", "High", "https://www.fortnite.com/", "Fast-moving battle royale packed with building, mobility, and lively squad events.", ""],
+      ["Apex Legends", "High", "https://www.ea.com/games/apex-legends", "High-speed squad combat driven by smooth movement, slides, and legend synergies.", ""],
+      ["Call of Duty: Warzone", "High", "https://www.callofduty.com/warzone", "Large-scale battle royale action with realistic loadouts and gulag comebacks.", ""],
+      ["PUBG: Battlegrounds", "High", "https://pubg.com/", "Gritty survival shooting where positioning and recoil control decide every match.", ""],
+      ["Overwatch 2", "Low", "https://overwatch.blizzard.com/", "Colorful hero-based arena battles centered on ultimates and fast team objectives.", ""],
+      ["Team Fortress 2", "Low", "https://www.teamfortress.com/", "Timeless class-based shooter with humor, crisp mechanics, and nine distinct roles.", ""],
+      ["Destiny 2", "High", "https://www.bungie.net/", "Sci-fi shooter blending tight gunfeel with raids, dungeons, and cooperative quests.", ""],
+      ["Halo Infinite", "High", "https://www.halowaypoint.com/", "Arena gunplay anchored by shields, vehicles, and balanced map pickups.", ""],
+      ["Warframe", "Low", "https://www.warframe.com/", "Acrobatic third-person action that runs remarkably smooth even on modest PCs.", ""],
+      ["The Finals", "High", "https://www.reachthefinals.com/", "Destructible game-show arenas where walls crumble right in the middle of firefights.", ""],
+      ["Rainbow Six Siege", "High", "https://www.ubisoft.com/game/rainbow-six/siege", "Close-quarters tactical breaches where sound, intel, and sightlines win rounds.", ""],
+      ["Escape from Tarkov", "High", "https://www.escapefromtarkov.com/", "High-stakes extraction tension where every bullet and footstep matters.", ""],
+      ["GTA V", "High", "https://www.rockstargames.com/gta-v", "A sprawling open-world sandbox across Los Santos filled with heists and online modes.", ""],
+      ["GTA San Andreas", "Low", "https://www.rockstargames.com/games/sanandreas", "Iconic open-world storytelling across three cities that runs on almost any PC.", ""],
+      ["GTA Vice City", "Low", "https://www.rockstargames.com/games/vicecity", "Neon-soaked eighties crime drama fueled by synth tracks and fast cruisers.", ""],
+      ["Red Dead Redemption 2", "High", "https://www.rockstargames.com/reddeadredemption2", "A cinematic frontier epic with unmatched weather, horses, and open-world detail.", ""],
+      ["Cyberpunk 2077", "High", "https://www.cyberpunk.net/", "Dense neon streets, cyberware builds, and stylish blade-and-bullet combat.", ""],
+      ["Assassin's Creed Mirage", "High", "https://www.ubisoft.com/game/assassins-creed/mirage", "Stealth-focused rooftop parkour through bustling ninth-century Baghdad.", ""],
+      ["God of War Ragnarok", "High", "https://www.playstation.com/", "Heavy Norse myth combat balancing axe throws with cinematic storytelling.", ""],
+      ["Spider-Man 2", "High", "https://insomniac.games/", "Sweeping web-swinging and wing-suit glides across a vibrant dual-hero city.", ""],
+      ["Batman: Arkham Knight", "High", "https://www.warnerbrosgames.com/", "Brooding Gotham glide patrols paired with rhythmic combat and Batmobile chases.", ""],
+      ["Watch Dogs 2", "High", "https://www.ubisoft.com/game/watch-dogs/watch-dogs-2", "Playful hacker activism across a bright, connected San Francisco.", ""],
+      ["Just Cause 4", "High", "https://justcause.square-enix-games.com/", "Over-the-top physics playgrounds filled with grapples, wingsuits, and storms.", ""],
+      ["Far Cry 6", "High", "https://www.ubisoft.com/game/far-cry/far-cry-6", "Tropical guerrilla liberation with makeshift weapons and vibrant scenery.", ""],
+      ["Mafia: Definitive Edition", "High", "https://mafiagame.com/", "Period gangster cinema recreated with crisp gunfights and classic cars.", ""],
+      ["Hitman 3", "High", "https://www.hitman.com/", "Clockwork assassination puzzles set across glamorous global locations.", ""],
+      ["Metal Gear Solid V", "Low", "https://www.konami.com/mg/", "Sandbox espionage where gadgets and stealth scale cleanly on PC hardware.", ""],
+      ["Mortal Kombat 1", "High", "https://www.mortalkombat.com/", "Brutal martial arts clashes elevated by kameo assists and combo strings.", ""],
+      ["Tekken 8", "High", "https://tekken.com/", "Aggressive 3D fighting fueled by Heat pressure and crisp juggles.", ""],
+      ["Street Fighter 6", "High", "https://www.streetfighter.com/6/", "Accessible modern controls alongside classic frame-trap fighting mastery.", ""],
+      ["Forza Horizon 5", "High", "https://forza.net/", "Sunlit festival racing across deserts, jungles, and coastal highways.", ""],
+      ["Need for Speed Unbound", "High", "https://www.ea.com/games/need-for-speed", "Street-race risk-reward loops with stylized graffiti effects and police chases.", ""],
+      ["Trackmania", "Short", "https://www.trackmania.com/", "Millisecond time trials built on looping tracks and instant restarts.", ""],
+      ["F1 24", "High", "https://www.ea.com/games/f1", "High-downforce circuit racing where tire wear and braking decide victories.", ""],
+      ["Rocket League", "Low", "https://www.rocketleague.com/", "Supersonic car soccer with short five-minute matches and huge skill ceilings.", ""],
+      ["EA Sports FC", "High", "https://www.ea.com/games/ea-sports-fc", "Pitch-side football tactics, career squads, and quick kick-off rivalries.", ""],
+      ["NBA 2K25", "High", "https://nba.2k.com/", "Hardwood hoops blending dribble packages, shot timing, and franchise depth.", ""],
+      ["Minecraft", "Low", "https://www.minecraft.net/", "Block-by-block survival, redstone engineering, and limitless worlds.", ""],
+      ["Roblox", "Short", "https://www.roblox.com/", "User-built platform hosting obbies, tycoons, and quick group games.", ""],
+      ["Terraria", "Short", "https://terraria.org/", "Side-scrolling dig-and-fight adventure packed with bosses and crafting.", ""],
+      ["Stardew Valley", "Short", "https://www.stardewvalley.net/", "Warm pixel-art farming, mining, and town friendships at your own pace.", ""],
+      ["Among Us", "Short", "https://www.innersloth.com/games/among-us/", "Social deduction tasks and emergency meetings that test every friendship.", ""],
+      ["Fall Guys", "Short", "https://www.fallguys.com/", "Bumper-car obstacle courses built for quick and funny knockout rounds.", ""],
+      ["Subway Surfers", "Short", "https://subwaysurfers.com/", "Snap-reflex rail dodging with rising speed and classic endless-runner rhythm.", ""],
+      ["Stumble Guys", "Short", "https://www.stumbleguys.com/", "Fast knockout races filled with spinning bars and chaotic shortcuts.", ""],
+      ["Ludo King", "Short", "https://ludoking.com/", "Familiar tabletop dice races ideal for casual family and friend matches.", ""],
+      ["League of Legends", "Low", "https://www.leagueoflegends.com/", "Five-lane MOBA strategy built around vision, waves, and teamfights.", ""],
+      ["Dota 2", "Low", "https://www.dota2.com/", "Deep strategic warfare where itemization and map rotations turn games.", ""]
+    ];
+
+    const tierColors = {
+      High: ["#ef4444", "#450a0a"],
+      Low: ["#22c55e", "#052e16"],
+      Short: ["#facc15", "#422006"]
+    };
+
+    function createCover(num, name, tier) {
+      const [accent, dark] = tierColors[tier] || ["#38bdf8", "#0f172a"];
+      const safe = name.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const short = safe.length > 18 ? safe.slice(0, 17) + "..." : safe;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${dark}"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs>
+        <rect width="100%" height="100%" fill="url(#bg)"/>
+        <rect x="12" y="12" width="576" height="336" rx="16" fill="none" stroke="${accent}" stroke-width="4"/>
+        <text x="32" y="56" fill="${accent}" font-family="sans-serif" font-size="26" font-weight="bold">#${num}</text>
+        <text x="50%" y="54%" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="900" text-anchor="middle">${short}</text>
+        <text x="50%" y="76%" fill="${accent}" font-family="sans-serif" font-size="20" font-weight="bold" text-anchor="middle">${tier.toUpperCase()} GAME</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const gamesContainer = document.getElementById("gamesContainer");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const gameCount = document.getElementById("gameCount");
+    const sectionHeading = document.getElementById("sectionHeading");
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const themeToggle = document.getElementById("themeToggle");
+    const gameModal = document.getElementById("gameModal");
+    const modalClose = document.getElementById("modalClose");
+    const topBtn = document.getElementById("topBtn");
+
+    let activeFilter = "All";
+
+    function openModal(item) {
+      const { num, data: [name, tier, url, desc, customImg] } = item;
+      document.getElementById("modalImg").src = customImg || createCover(num, name, tier);
+      const badge = document.getElementById("modalBadge");
+      badge.className = `badge badge-${tier}`;
+      badge.textContent = `${tier} Game`;
+      document.getElementById("modalTitle").textContent = `#${num} — ${name}`;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalDownload").href = url;
+      gameModal.classList.add("open");
+    }
+
+    function renderGames() {
+      const query = searchInput.value.toLowerCase().trim();
+      let list = games
+        .map((data, i) => ({ num: i + 1, data }))
+        .filter(({ data: [name, tier, , desc] }) => {
+          const matchTier = activeFilter === "All" || tier === activeFilter;
+          const matchQuery =
+            name.toLowerCase().includes(query) ||
+            tier.toLowerCase().includes(query) ||
+            desc.toLowerCase().includes(query);
+          return matchTier && matchQuery;
+        });
+
+      if (sortSelect.value === "az") list.sort((a, b) => a.data[0].localeCompare(b.data[0]));
+      if (sortSelect.value === "za") list.sort((a, b) => b.data[0].localeCompare(a.data[0]));
+
+      sectionHeading.textContent = activeFilter === "All" ? "All Games" : `${activeFilter} Games`;
+      gameCount.textContent = list.length;
+
+      gamesContainer.innerHTML = list.map(item => {
+        const { num, data: [name, tier, url, desc, customImg] } = item;
+        return `
+          <article class="game-card" data-num="${num}">
+            <img class="game-pic" src="${customImg || createCover(num, name, tier)}" alt="${name} cover" loading="lazy" />
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="badge badge-${tier}">${tier} Game</span>
+                <span class="game-num">#${num}</span>
+              </div>
+              <h3 class="game-name">${name}</h3>
+              <p class="game-desc">${desc}</p>
+              <div class="card-actions">
+                <a class="download-btn" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Download Windows PC</a>
+                <button class="details-btn" type="button">Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".game-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const found = list.find(i => String(i.num) === card.dataset.num);
+          if (found) openModal(found);
+        });
+      });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        navButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderGames();
+      });
+    });
+
+    searchInput.addEventListener("input", renderGames);
+    sortSelect.addEventListener("change", renderGames);
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeToggle.textContent = document.body.classList.contains("light") ? "Dark Mode" : "Light Mode";
+    });
+
+    modalClose.addEventListener("click", () => gameModal.classList.remove("open"));
+    gameModal.addEventListener("click", e => {
+      if (e.target === gameModal) gameModal.classList.remove("open");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      e.target.reset();
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2500);
+    });
+
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    renderGames();
+  </script>
+</body>
+</html>
